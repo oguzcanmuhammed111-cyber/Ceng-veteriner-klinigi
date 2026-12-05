@@ -1,0 +1,400 @@
+/* GENEL SIFIRLAMA: Tarayıcıların varsayılan kenar boşluklarını sıfırlar ve kutu boyutlandırmayı sabitler */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Verdana, Tahoma, sans-serif;
+}
+
+/* SAYFA GÖVDESİ: Arka plan açık gri, ana yazı rengi koyu gri */
+body {
+    background-color: #f9f9f9;
+    color: #333333;
+    line-height: 1.6;
+}
+
+/* ÜST MENÜ ÇUBUĞU (HEADER): Sayfa kaydırıldığında ekranın üstünde yapışık (sticky) kalmasını sağlar */
+header {
+    background-color: #ffffff;
+    border-bottom: 2px solid #f0f0f0;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+
+/* SOL LOGO VE İSİM ALANI: Logo görseli ile klinik adını yan yana hizalar */
+.logo-alani {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+/* SOL ÜST LOGO GÖRSELİ */
+.ceng-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2.5px solid #d43b17;
+    background-color: #ffffff;
+    object-fit: cover;
+    padding: 2px;
+}
+
+/* ORTA ROZET LOGOSU */
+.ceng-center-badge {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: 4px solid #d43b17;
+    background-color: #ffffff;
+    object-fit: cover;
+    padding: 4px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    position: absolute;
+    left: 50%;
+    top: 22px;
+    transform: translateX(-50%);
+}
+
+/* KLİNİK ADI YAZISI: Üst menüdeki başlık font boyutunu ve kalınlığını ayarlar */
+.logo-yazi {
+    font-size: 21px;
+    font-weight: 700;
+    color: #222222;
+}
+
+/* MENÜ LİNKLERİ: Sağ taraftaki sayfa geçiş butonlarını yan yana dizer */
+nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    font-size: 14.5px;
+    color: #444444;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 6px;
+}
+
+/* AKTİF VE ÜZERİNE GELİNEN MENÜ LİNKİ: Seçili sayfanın arka planını kırmızı yapar */
+nav a:hover, nav a.aktif {
+    background-color: #D43B17;
+    color: #ffffff;
+}
+
+/* ANA İÇERİK KONTEYNERİ: İçeriğin genişliğini sınırlar ve sayfada ortalar */
+.container {
+    max-width: 960px;
+    margin: 55px auto 30px auto;
+    padding: 0 20px;
+}
+
+/* KLİNİK TANITIM KUTUSU */
+.klinik-aciklama {
+    background-color: #ffffff;
+    border-left: 5px solid #D43B17;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    color: #444444;
+    font-size: 15px;
+}
+
+/* PERSONEL IZGARASI (GRID) */
+.personel-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 15px;
+}
+
+/* TEKİL PERSONEL KUTUSU */
+.personel-kutu {
+    background-color: #ffffff;
+    border: 1px solid #eeeeee;
+    border-top: 4px solid #D43B17;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+.personel-kutu h3 {
+    font-size: 16.5px;
+    color: #111111;
+    margin-bottom: 4px;
+}
+
+.personel-unvan {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #D43B17;
+    margin-bottom: 10px;
+}
+
+.personel-kutu p {
+    font-size: 13.5px;
+    color: #555555;
+}
+
+/* BÖLÜM BAŞLIKLARI */
+.bolum-baslik {
+    color: #222222;
+    margin: 30px 0 18px 0;
+    font-size: 24px;
+    font-weight: 700;
+    border-left: 5px solid #D43B17;
+    padding-left: 12px;
+}
+
+/* HİZMET VE SAHİPLENDİRME KART LİSTESİ: Kartları alt alta boşluklu sıralar */
+.kart-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* YATAY KART TASARIMI: Sol tarafta görsel, sağ tarafta açıklamaların durduğu ana kart yapısı */
+.kart {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+/* KART GÖRSELİ: Kartın solundaki resmin genişliğini 310px yapar ve kırpılmadan sığdırır */
+.kart-resim {
+    width: 310px;
+    min-height: 210px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* KART METİN ALANI: Kartın sağındaki başlık, açıklama ve butonu dikeyde ortalar */
+.kart-icerik {
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* KATEGORİ ETİKETİ: 'Klinik Hizmeti' ve 'Sahiplendirme' rozetlerinin rengini belirler */
+.etiket {
+    display: inline-block;
+    background-color: #fcebe7;
+    color: #D43B17;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 15px;
+    margin-bottom: 8px;
+}
+
+.kart h3 {
+    margin-bottom: 10px;
+    color: #111111;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.kart p {
+    color: #555555;
+    font-size: 14.5px;
+    margin-bottom: 18px;
+}
+
+/* ANA BUTON TASARIMI: Yuvarlak köşeli butonları biçimlendirir */
+.btn {
+    display: inline-block;
+    background-color: #D43B17;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background-color: #b33012;
+}
+
+/* GRİ BUTON (GERİ DÖN): Detay sayfasındaki ikincil buton */
+.btn-gri {
+    background-color: #777777;
+    margin-left: 10px;
+}
+
+.btn-gri:hover {
+    background-color: #555555;
+}
+
+/* DETAY SAYFASI KUTUSU (hizmetler.html): Seçilen öğenin geniş detay kartını biçimlendirir */
+.detay-kutu {
+    max-width: 760px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.detay-resim {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.detay-kutu h2 {
+    color: #D43B17;
+    margin: 12px 0;
+}
+
+.detay-bilgi {
+    background-color: #fdf6f4;
+    border-left: 4px solid #D43B17;
+    padding: 15px;
+    border-radius: 6px;
+    margin: 20px 0;
+}
+
+/* FORM SAYFASI KUTUSU (randevu.html): Randevu formunu ortalar ve çerçeveler */
+.form-kutu {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.form-grup {
+    margin-bottom: 15px;
+}
+
+.form-grup label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* FORM GİRİŞ ALANLARI: Metin kutuları, açılır listeler ve tarih seçicinin görünümünü ayarlar */
+.form-grup input, .form-grup select, .form-grup textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* SEÇİLİ FORM ALANI: Kullanıcı kutuya tıkladığında çerçeve rengini kırmızı yapar */
+.form-grup input:focus, .form-grup select:focus, .form-grup textarea:focus {
+    outline: none;
+    border-color: #D43B17;
+}
+
+/* HATA MESAJI: JavaScript ile görünür */
+.hata-mesaji {
+    color: #d93025;
+    font-size: 13px;
+    margin-top: 5px;
+    display: none;
+}
+
+/* BAŞARI MESAJI: JavaScript ile görünür */
+.basari-mesaji {
+    background-color: #e6f4ea;
+    color: #137333;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    display: none;
+    font-size: 14px;
+}
+
+/* TABLO TASARIMI (Aşı Takvimi): Aşı çizelgesinin kenarlıklarını ve başlık renklerini belirler */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+th, td {
+    border: 1px solid #e0e0e0;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 14.5px;
+}
+
+th {
+    background-color: #D43B17;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* ÇİFT SATIR RENGİ: Tablonun kolay okunması için çift numaralı satırlara hafif renk tonu verir */
+tr:nth-child(even) {
+    background-color: #fdf8f7;
+}
+
+/* ALT BİLGİ (FOOTER): Sayfa sonundaki alanı biçimlendirir */
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    border-top: 1px solid #eeeeee;
+    color: #777777;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+/* TABLET VE KÜÇÜK EKRAN UYUMU (768px altı): Orta rozeti gizler, personeli 2 sütuna, kartları dikeye çevirir */
+@media (max-width: 768px) {
+    .ceng-center-badge {
+        display: none;
+    }
+    .personel-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .kart {
+        flex-direction: column;
+    }
+    .kart-resim {
+        width: 100%;
+        height: 220px;
+    }
+}
+
+/* TELEFON EKRAN UYUMU (480px altı): Personel kutularını alt alta tek sütun haline getirir */
+@media (max-width: 480px) {
+    .personel-grid {
+        grid-template-columns: 1fr;
+    }
+}

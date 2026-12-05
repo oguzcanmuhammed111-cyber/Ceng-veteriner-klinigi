@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- SAYFA BAŞLIĞI VE KARAKTER AYARLARI -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CENG Veteriner Kliniği - Hizmetler ve Sahiplendirme</title>
+    <!-- CSS BAĞLANTISI -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ÜST MENÜ (HEADER) -->
+    <header>
+        <!-- SOL ÜST LOGO VE KLİNİK ADI -->
+        <a href="index.html" class="logo-alani">
+            <!-- LOGO GÖRSELİ -->
+            <img src="resimler/logo.png" alt="CENG Veteriner Kliniği Logo" class="ceng-logo">
+            <span class="logo-yazi">CENG Veteriner Kliniği</span>
+        </a>
+
+        <!-- ORTA ROZET LOGOSU -->
+        <img src="resimler/logo.png" alt="CENG Veteriner Kliniği Rozet" class="ceng-center-badge">
+
+        <!-- NAVİGASYON MENÜSÜ -->
+        <nav>
+            <a href="index.html" class="aktif">Hizmetler & Sahiplendirme</a>
+            <a href="randevu.html">Randevu Al</a>
+            <a href="asitakvimi.html">Aşı Takvimi</a>
+        </nav>
+    </header>
+
+    <!-- ANA İÇERİK KONTEYNERİ ORTALANAN İÇERİK -->
+    <div class="container">
+        
+        <!-- KLİNİK TANITIM KUTUSU -->
+        <div class="klinik-aciklama">
+            <p>CENG Veteriner Kliniği olarak minik dostlarımızın sağlığı, koruyucu hekimlik uygulamaları ve sıcak bir yuvaya kavuşmaları için sevgi ve özenle hizmet veriyoruz.</p>
+        </div>
+
+        <!-- PERSONEL BÖLÜMÜ -->
+        <h2 class="bolum-baslik">Personel</h2>
+        <div class="personel-grid">
+            <!-- 1. Personel Kutusu -->
+            <div class="personel-kutu">
+                <h3>Berker Pektaş</h3>
+                <span class="personel-unvan">Cerrahi</span>
+                <p>Kısırlaştırma operasyonları, yumuşak doku cerrahisi ve operasyon öncesi anestezi değerlendirmelerini yürütmektedir.</p>
+            </div>
+
+            <!-- 2. Personel Kutusu -->
+            <div class="personel-kutu">
+                <h3>Mert Semih Söker</h3>
+                <span class="personel-unvan">İç Hastalıkları ve Koruyucu Hekimlik</span>
+                <p>Yavru ve yetişkin dostlarımızın periyodik aşı takibi, parazit koruması ve genel check-up muayeneleriyle ilgilenmektedir.</p>
+            </div>
+
+            <!-- 3. Personel Kutusu -->
+            <div class="personel-kutu">
+                <h3>Ensar Oğuzcan</h3>
+                <span class="personel-unvan">Teşhis ve Tedavi Hekimi</span>
+                <p>Laboratuvar kan tahlilleri, klinik muayene ve operasyon sonrası yatan hasta takibinden sorumludur.</p>
+            </div>
+
+            <!-- 4. Personel Kutusu -->
+            <div class="personel-kutu">
+                <h3>Deniz Çelik</h3>
+                <span class="personel-unvan">Veteriner Sağlık Teknikeri</span>
+                <p>Klinik içi bakım süreçleri, pansuman uygulamaları ve yuvasız dostlarımızın sahiplendirme takibini yürütmektedir.</p>
+            </div>
+        </div>
+
+        <!-- HİZMETLER LİSTE ALANI Javascriptten Geliyor İçerik -->
+        <h2 class="bolum-baslik" style="margin-top: 45px;">Klinik Hizmetlerimiz</h2>
+        <div id="hizmet-listesi" class="kart-liste"></div>
+
+        <!-- SAHİPLENDİRME LİSTE ALANI Javascriptten Geliyor İçerik -->
+        <h2 class="bolum-baslik" style="margin-top: 45px;">Sahiplendirme</h2>
+        <div id="sahiplendirme-listesi" class="kart-liste"></div>
+    </div>
+
+    <!-- ALT BİLGİ (FOOTER): Sayfanın en altında telif hakkı ve klinik adını gösterir -->
+    <footer>
+        <p>CENG Veteriner Kliniği Adana/Çukurova</p>
+    </footer>
+
+    <!-- JAVASCRIPT BAĞLANTISI -->
+    <script src="script.js"></script>
+</body>
+</html>

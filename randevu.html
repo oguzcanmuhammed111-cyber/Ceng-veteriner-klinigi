@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- SAYFA BAŞLIĞI VE CSS BAĞLANTISI -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Randevu ve Başvuru Formu - CENG Veteriner Kliniği</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ÜST MENÜ (HEADER) -->
+    <header>
+        <a href="index.html" class="logo-alani">
+            <img src="resimler/logo.png" alt="CENG Veteriner Kliniği Logo" class="ceng-logo">
+            <span class="logo-yazi">CENG Veteriner Kliniği</span>
+        </a>
+
+        <img src="resimler/logo.png" alt="CENG Veteriner Kliniği Rozet" class="ceng-center-badge">
+
+        <nav>
+            <a href="index.html">Hizmetler & Sahiplendirme</a>
+            <a href="randevu.html" class="aktif">Randevu Al</a>
+            <a href="asitakvimi.html">Aşı Takvimi</a>
+        </nav>
+    </header>
+
+    <!-- ANA İÇERİK ALANI -->
+    <div class="container">
+        <!-- FORM KUTUSU -->
+        <div class="form-kutu">
+            <h2 style="color: #D43B17; margin-bottom: 18px;">Randevu ve Sahiplendirme Başvurusu</h2>
+            
+            <!-- RANDEVU FORMU: 'novalidate' tarayıcının varsayılan uyarılarını kapatır, kontrolü script.js'e devreder -->
+            <form id="randevu-formu" novalidate>
+                
+                <!-- AD SOYAD ALANI: En az 3 karakter girilmezse altındaki #hata-ad kutusu görünür olur -->
+                <div class="form-grup">
+                    <label for="adSoyad">Adınız Soyadınız *</label>
+                    <input type="text" id="adSoyad" placeholder="Örn: Ahmet Yılmaz">
+                    <div id="hata-ad" class="hata-mesaji">Lütfen adınızı ve soyadınızı giriniz (en az 3 karakter).</div>
+                </div>
+
+                <!-- TELEFON ALANI: En az 10 haneli sayısal değer girilmezse #hata-tel uyarısı açılır -->
+                <div class="form-grup">
+                    <label for="telefon">Telefon Numaranız *</label>
+                    <input type="tel" id="telefon" placeholder="Örn: 05551234567">
+                    <div id="hata-tel" class="hata-mesaji">Lütfen geçerli bir telefon numarası giriniz (10-11 hane).</div>
+                </div>
+
+                <!-- HAYVAN TÜRÜ SEÇİMİ: Kedi veya Köpek seçimi zorunlu; detay sayfasından gelindiyse otomatik seçilir -->
+                <div class="form-grup">
+                    <label for="hayvanTuru">Hayvan Türü *</label>
+                    <select id="hayvanTuru">
+                        <option value="">-- Seçiniz --</option>
+                        <option value="Kedi">Kedi</option>
+                        <option value="Köpek">Köpek</option>
+                    </select>
+                    <div id="hata-tur" class="hata-mesaji">Lütfen hayvan türünü seçiniz.</div>
+                </div>
+
+                <!-- HAYVAN ADI ALANI: Zorunlu değil, doldurulursa onay mesajında parantez içinde gösterilir -->
+                <div class="form-grup">
+                    <label for="hayvanAdi">Hayvanın Adı (Sahiplendirme ise yeni adı)</label>
+                    <input type="text" id="hayvanAdi" placeholder="Örn: Minnoş">
+                </div>
+
+                <!-- HİZMET / HAYVAN SEÇİM LİSTESİ: Seçenekler (<option>) script.js tarafından otomatik eklenir -->
+                <div class="form-grup">
+                    <label for="secim">İşlem / Dostumuz *</label>
+                    <select id="secim">
+                        <option value="">-- Seçiniz --</option>
+                    </select>
+                    <div id="hata-secim" class="hata-mesaji">Lütfen bir hizmet veya dost seçiniz.</div>
+                </div>
+
+                <!-- TARİH SEÇİMİ: Takvim seçicisi sunar, boş bırakılırsa #hata-tarih uyarısı gösterilir -->
+                <div class="form-grup">
+                    <label for="tarih">Tercih Edilen Tarih *</label>
+                    <input type="date" id="tarih">
+                    <div id="hata-tarih" class="hata-mesaji">Lütfen geçerli bir tarih seçiniz.</div>
+                </div>
+
+                <!-- EK NOT ALANI: İsteğe bağlı açıklama kutusu -->
+                <div class="form-grup">
+                    <label for="not">Eklemek İstedikleriniz</label>
+                    <textarea id="not" rows="3" placeholder="Evcil hayvanınızın yaşı, şikayeti veya notunuz..."></textarea>
+                </div>
+
+                <!-- GÖNDER BUTONU: Tıklandığında script.js içindeki doğrulama fonksiyonunu tetikler -->
+                <button type="submit" class="btn">Başvuruyu Gönder</button>
+            </form>
+
+            <!-- BAŞARI MESAJI KUTUSU: Başlangıçta gizlidir; form hatasız gönderildiğinde yeşil onay kutusu olarak açılır -->
+            <div id="basari-kutusu" class="basari-mesaji"></div>
+        </div>
+    </div>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer>
+        <p>CENG Veteriner Kliniği Adana/Çukurova</p>
+    </footer>
+
+    <!-- JAVASCRIPT BAĞLANTISI -->
+    <script src="script.js"></script>
+</body>
+</html>

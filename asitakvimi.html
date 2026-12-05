@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- SAYFA BAŞLIĞI VE CSS BAĞLANTISI -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aşı Takvimi - CENG Veteriner Kliniği</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ÜST MENÜ (HEADER) -->
+    <header>
+        <a href="index.html" class="logo-alani">
+            <img src="resimler/logo.png" alt="CENG Veteriner Kliniği Logo" class="ceng-logo">
+            <span class="logo-yazi">CENG Veteriner Kliniği</span>
+        </a>
+
+        <img src="resimler/logo.png" alt="CENG Veteriner Kliniği Rozet" class="ceng-center-badge">
+
+        <nav>
+            <a href="index.html">Hizmetler & Sahiplendirme</a>
+            <a href="randevu.html">Randevu Al</a>
+            <a href="asitakvimi.html" class="aktif">Aşı Takvimi</a>
+        </nav>
+    </header>
+
+    <!-- ANA İÇERİK ALANI -->
+    <div class="container">
+        <h2 class="bolum-baslik">Yavru ve Yetişkin Dostlarımız İçin Aşı Takvimi</h2>
+        <p style="color: #555555; margin-bottom: 15px;">Düzenli aşılama, dostlarımızı viral ve bulaşıcı hastalıklardan korumanın en etkili yoludur.</p>
+
+        <!-- AŞI TAKVİMİ TABLOSU: Sütun başlıkları sabittir, alt satırlar JavaScript ile doldurulur -->
+        <table>
+            <!-- TABLO BAŞLIK SATIRI (THEAD) -->
+            <thead>
+                <tr>
+                    <th>Dönem (Hafta / Ay)</th>
+                    <th>Tür</th>
+                    <th>Uygulanan Aşı / İşlem</th>
+                    <th>Açıklama & Tekrar Süresi</th>
+                </tr>
+            </thead>
+            <!-- TABLO GÖVDESİ (TBODY): script.js içindeki asiVerileri ni çağırıyor -->
+            <tbody id="asi-tablosu"></tbody>
+        </table>
+    </div>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer>
+        <p>CENG Veteriner Kliniği Adana/Çukurova</p>
+    </footer>
+
+    <!-- JAVASCRIPT BAĞLANTISI -->
+    <script src="script.js"></script>
+</body>
+</html>
