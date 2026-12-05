@@ -26,5 +26,5 @@ Bu proje, veteriner kliniği hizmetlerini tanıtmak, sahiplendirilecek hayvanlar
 
 - Berker Pektaş 2025555065
 - Mert Söker    2024555069
-- Deniz Çelik   2024555021
-- Ensar Oğuzcan 2024555065 4
+- Deniz Çelik   2024555022
+- Ensar Oğuzcan 2024555065 
